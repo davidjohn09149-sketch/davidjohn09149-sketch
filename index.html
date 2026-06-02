@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HOLYLAND International – Basketball Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0C96B;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --dark3: #222222;
+    --white: #F5F0E8;
+    --grey: #888;
+    --red: #C0392B;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    display: flex; align-items:center; justify-content:space-between;
+    padding: 18px 60px;
+    background: linear-gradient(180deg, rgba(0,0,0,.95) 0%, transparent 100%);
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid rgba(201,168,76,.15);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display:flex; gap:36px; list-style:none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    opacity: .75;
+    transition: opacity .2s, color .2s;
+  }
+  .nav-links a:hover { opacity:1; color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    opacity: 1 !important;
+    padding: 8px 22px;
+    font-weight: 700 !important;
+    border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* ─── HERO ─── */
+  #hero {
+    position:relative;
+    min-height: 100vh;
+    display:flex; align-items:center;
+    overflow:hidden;
+    background: var(--black);
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(201,168,76,.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(192,57,43,.06) 0%, transparent 50%),
+      linear-gradient(135deg, #0A0A0A 0%, #111111 100%);
+  }
+  .hero-lines {
+    position:absolute; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(201,168,76,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-circle {
+    position:absolute; right:-10%; top:50%; transform:translateY(-50%);
+    width:680px; height:680px;
+    border-radius:50%;
+    border: 2px solid rgba(201,168,76,.12);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  .hero-circle::after {
+    content:''; position:absolute; inset:40px;
+    border-radius:50%;
+    border: 1px solid rgba(201,168,76,.08);
+  }
+  @keyframes pulse {
+    0%,100% { transform:translateY(-50%) scale(1); opacity:.6; }
+    50% { transform:translateY(-50%) scale(1.03); opacity:1; }
+  }
+  .hero-img {
+    position:absolute; right:0; top:0; bottom:0;
+    width:55%;
+    background: url('https://images.unsplash.com/photo-1546519638-68e109498ffc?w=900&auto=format&fit=crop') center/cover no-repeat;
+    clip-path: polygon(18% 0, 100% 0, 100% 100%, 0% 100%);
+    opacity:.35;
+  }
+  .hero-img::after {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(90deg, var(--black) 0%, transparent 40%, rgba(0,0,0,.5) 100%);
+  }
+  .hero-content {
+    position:relative; z-index:2;
+    padding: 0 60px;
+    max-width:700px;
+    animation: fadeUp .9s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(40px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .hero-tag {
+    display:inline-block;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.75rem;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--gold);
+    border:1px solid var(--gold);
+    padding:5px 14px;
+    margin-bottom:28px;
+    opacity:.9;
+  }
+  .hero-title {
+    font-family:'Bebas Neue',sans-serif;
+    font-size: clamp(4.5rem,10vw,8.5rem);
+    line-height:.95;
+    letter-spacing:2px;
+    color:var(--white);
+    margin-bottom:10px;
+  }
+  .hero-title .gold { color:var(--gold); }
+  .hero-sub {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:clamp(1rem,2.5vw,1.5rem);
+    letter-spacing:5px;
+    text-transform:uppercase;
+    color:var(--grey);
+    margin-bottom:30px;
+  }
+  .hero-desc {
+    font-size:1.05rem;
+    line-height:1.8;
+    color:rgba(245,240,232,.65);
+    max-width:480px;
+    margin-bottom:44px;
+  }
+  .hero-btns { display:flex; gap:16px; flex-wrap:wrap; }
+  .btn-primary {
+    background:var(--gold); color:var(--black);
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.9rem; letter-spacing:2px; text-transform:uppercase;
+    padding:14px 36px; text-decoration:none; font-weight:700;
+    border-radius:2px; transition:background .2s, transform .2s;
+  }
+  .btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); }
+  .btn-outline {
+    border:1px solid rgba(245,240,232,.3); color:var(--white);
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.9rem; letter-spacing:2px; text-transform:uppercase;
+    padding:14px 36px; text-decoration:none; font-weight:600;
+    border-radius:2px; transition:border-color .2s, color .2s;
+  }
+  .btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+  .hero-stats {
+    position:absolute; bottom:50px; left:60px; right:60px;
+    display:flex; gap:48px; z-index:2;
+    animation: fadeUp 1.2s .3s ease both;
+  }
+  .stat-item { display:flex; flex-direction:column; gap:4px; }
+  .stat-num {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:2.8rem; color:var(--gold); line-height:1;
+  }
+  .stat-label {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.75rem; letter-spacing:2px; text-transform:uppercase;
+    color:var(--grey);
+  }
+  .stat-divider { width:1px; background:rgba(201,168,76,.2); }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 110px 60px; }
+  .section-tag {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.72rem; letter-spacing:4px; text-transform:uppercase;
+    color:var(--gold); margin-bottom:14px;
+  }
+  .section-title {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(3rem,6vw,5rem);
+    line-height:1; color:var(--white);
+    margin-bottom:20px;
+  }
+  .section-title .accent { color:var(--gold); }
+  .section-line {
+    width:60px; height:2px; background:var(--gold);
+    margin-bottom:40px;
+  }
+
+  /* ─── ABOUT ─── */
+  #about { background:var(--dark); }
+  .about-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+  }
+  .about-img-wrap {
+    position:relative;
+  }
+  .about-img {
+    width:100%; aspect-ratio:4/5;
+    object-fit:cover;
+    filter: grayscale(20%) contrast(1.05);
+    border-radius:2px;
+  }
+  .about-img-overlay {
+    position:absolute; bottom:-20px; right:-20px;
+    width:160px; height:160px;
+    background:var(--gold);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding:20px;
+  }
+  .about-img-overlay strong {
+    font-family:'Bebas Neue',sans-serif; font-size:2.8rem; color:var(--black); line-height:1;
+  }
+  .about-img-overlay span {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.7rem; letter-spacing:2px; color:var(--black); text-transform:uppercase;
+  }
+  .about-corner {
+    position:absolute; top:-14px; left:-14px;
+    width:80px; height:80px;
+    border-top:2px solid var(--gold);
+    border-left:2px solid var(--gold);
+  }
+  .about-text p {
+    font-size:1.05rem; line-height:1.9; color:rgba(245,240,232,.7);
+    margin-bottom:20px;
+  }
+  .about-values { display:flex; gap:40px; margin-top:40px; }
+  .val-item {}
+  .val-num {
+    font-family:'Bebas Neue',sans-serif; font-size:2.2rem; color:var(--gold); line-height:1;
+  }
+  .val-text {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.8rem; letter-spacing:2px; text-transform:uppercase;
+    color:var(--grey);
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background:var(--black); }
+  .services-grid {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+    margin-top:10px;
+  }
+  .svc-card {
+    background:var(--dark2);
+    padding:44px 36px;
+    position:relative; overflow:hidden;
+    transition:background .3s;
+    cursor:default;
+  }
+  .svc-card::before {
+    content:''; position:absolute; bottom:0; left:0; right:0;
+    height:2px; background:var(--gold);
+    transform:scaleX(0); transform-origin:left;
+    transition:transform .4s;
+  }
+  .svc-card:hover { background:var(--dark3); }
+  .svc-card:hover::before { transform:scaleX(1); }
+  .svc-icon {
+    font-size:2.4rem; margin-bottom:20px; display:block;
+  }
+  .svc-num {
+    position:absolute; top:20px; right:24px;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:4rem; color:rgba(201,168,76,.07); line-height:1;
+    pointer-events:none;
+  }
+  .svc-title {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:1.35rem; letter-spacing:1px; text-transform:uppercase;
+    color:var(--white); margin-bottom:14px; font-weight:700;
+  }
+  .svc-desc {
+    font-size:.95rem; line-height:1.8; color:rgba(245,240,232,.6);
+  }
+
+  /* ─── PLAYERS ─── */
+  #players { background:var(--dark); }
+  .players-intro {
+    display:grid; grid-template-columns:1fr 1fr; gap:60px;
+    align-items:end; margin-bottom:60px;
+  }
+  .players-intro p {
+    font-size:1rem; line-height:1.9; color:rgba(245,240,232,.65);
+  }
+  .players-grid {
+    display:grid; grid-template-columns:repeat(4,1fr); gap:2px;
+  }
+  .player-card {
+    position:relative; aspect-ratio:3/4; overflow:hidden; cursor:pointer;
+  }
+  .player-img {
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .5s;
+    filter:grayscale(30%);
+  }
+  .player-card:hover .player-img { transform:scale(1.06); filter:grayscale(0%); }
+  .player-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,.88) 100%);
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:24px;
+    transition:opacity .3s;
+  }
+  .player-name {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:1.25rem; font-weight:700; text-transform:uppercase;
+    color:var(--white); margin-bottom:4px;
+  }
+  .player-pos {
+    font-size:.8rem; letter-spacing:2px; text-transform:uppercase;
+    color:var(--gold);
+  }
+  .player-league {
+    font-size:.78rem; color:rgba(245,240,232,.5); margin-top:4px;
+  }
+
+  /* ─── PROCESS ─── */
+  #process { background:var(--black); }
+  .process-steps {
+    display:grid; grid-template-columns:repeat(5,1fr); gap:0;
+    margin-top:60px; position:relative;
+  }
+  .process-steps::before {
+    content:''; position:absolute;
+    top:32px; left:10%; right:10%;
+    height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .step {
+    display:flex; flex-direction:column; align-items:center;
+    text-align:center; padding:0 20px;
+  }
+  .step-circle {
+    width:64px; height:64px; border-radius:50%;
+    border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    background:var(--black);
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1.6rem; color:var(--gold);
+    margin-bottom:28px; position:relative; z-index:1;
+    transition:background .3s, color .3s;
+  }
+  .step:hover .step-circle { background:var(--gold); color:var(--black); }
+  .step-title {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:1rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:1px; color:var(--white); margin-bottom:10px;
+  }
+  .step-desc {
+    font-size:.88rem; line-height:1.7; color:rgba(245,240,232,.55);
+  }
+
+  /* ─── REACH ─── */
+  #reach {
+    background:var(--dark);
+    position:relative; overflow:hidden;
+  }
+  .reach-inner {
+    display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+  }
+  .reach-img {
+    position:relative;
+  }
+  .reach-photo {
+    width:100%; aspect-ratio:16/10; object-fit:cover;
+    filter:grayscale(20%) contrast(1.1);
+    border-radius:2px;
+  }
+  .reach-badge {
+    position:absolute; top:-18px; left:-18px;
+    background:var(--red);
+    padding:18px 22px;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1.1rem; letter-spacing:2px; color:var(--white);
+    line-height:1.3;
+  }
+  .reach-list { margin-top:30px; display:flex; flex-direction:column; gap:18px; }
+  .reach-item {
+    display:flex; align-items:center; gap:20px;
+    padding:18px 22px;
+    background:var(--dark2);
+    border-left:3px solid var(--gold);
+    transition:background .2s;
+  }
+  .reach-item:hover { background:var(--dark3); }
+  .reach-flag { font-size:1.8rem; }
+  .reach-country {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:1rem; font-weight:700; text-transform:uppercase; letter-spacing:1px;
+    color:var(--white);
+  }
+  .reach-league { font-size:.82rem; color:var(--grey); }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { background:var(--black); }
+  .testi-grid {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+    margin-top:50px;
+  }
+  .testi-card {
+    background:var(--dark2); padding:40px 36px;
+    position:relative;
+    border-top:2px solid transparent;
+    transition:border-color .3s;
+  }
+  .testi-card:hover { border-color:var(--gold); }
+  .quote-mark {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:6rem; color:rgba(201,168,76,.15); line-height:.8;
+    margin-bottom:12px;
+  }
+  .testi-text {
+    font-size:1rem; line-height:1.8; color:rgba(245,240,232,.7);
+    font-style:italic; margin-bottom:28px;
+  }
+  .testi-author {
+    display:flex; align-items:center; gap:14px;
+  }
+  .testi-avatar {
+    width:46px; height:46px; border-radius:50%;
+    object-fit:cover; border:2px solid var(--gold);
+  }
+  .testi-name {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:1rem; font-weight:700; text-transform:uppercase; color:var(--white);
+  }
+  .testi-role { font-size:.8rem; color:var(--gold); }
+
+  /* ─── CTA ─── */
+  #cta {
+    position:relative; overflow:hidden;
+    background:var(--dark2);
+    text-align:center; padding:120px 60px;
+  }
+  .cta-bg {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 80% 100% at 50% 50%, rgba(201,168,76,.07) 0%, transparent 70%),
+      linear-gradient(135deg,#111 0%,#1a1a1a 100%);
+  }
+  .cta-lines {
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(201,168,76,.03) 1px,transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,.03) 1px,transparent 1px);
+    background-size:40px 40px;
+  }
+  .cta-content { position:relative; z-index:1; }
+  .cta-title {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(3rem,8vw,6rem);
+    line-height:1; color:var(--white); margin-bottom:20px;
+  }
+  .cta-title span { color:var(--gold); }
+  .cta-sub {
+    font-size:1.1rem; color:rgba(245,240,232,.6);
+    max-width:520px; margin:0 auto 44px; line-height:1.8;
+  }
+  .cta-form {
+    display:flex; gap:0; max-width:480px; margin:0 auto;
+  }
+  .cta-input {
+    flex:1; padding:16px 22px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(201,168,76,.25);
+    border-right:none;
+    color:var(--white); font-family:'Barlow',sans-serif; font-size:1rem;
+    outline:none;
+    transition:border-color .2s;
+  }
+  .cta-input::placeholder { color:rgba(245,240,232,.35); }
+  .cta-input:focus { border-color:var(--gold); }
+  .cta-btn {
+    background:var(--gold); color:var(--black);
+    padding:16px 28px;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.85rem; letter-spacing:2px; text-transform:uppercase; font-weight:700;
+    border:none; cursor:pointer;
+    transition:background .2s;
+  }
+  .cta-btn:hover { background:var(--gold-light); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background:var(--black);
+    border-top:1px solid rgba(201,168,76,.1);
+    padding:70px 60px 36px;
+  }
+  .footer-top {
+    display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:60px;
+    margin-bottom:60px;
+  }
+  .footer-logo {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:2.2rem; letter-spacing:4px; color:var(--gold);
+    display:block; margin-bottom:18px; text-decoration:none;
+  }
+  .footer-logo span { color:var(--white); }
+  .footer-about {
+    font-size:.93rem; line-height:1.8; color:rgba(245,240,232,.5);
+    margin-bottom:28px;
+  }
+  .footer-social { display:flex; gap:14px; }
+  .social-link {
+    width:36px; height:36px;
+    border:1px solid rgba(201,168,76,.3);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold); text-decoration:none; font-size:.85rem;
+    transition:background .2s, border-color .2s;
+    border-radius:2px;
+  }
+  .social-link:hover { background:var(--gold); color:var(--black); border-color:var(--gold); }
+  .footer-col h4 {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.8rem; letter-spacing:3px; text-transform:uppercase;
+    color:var(--gold); margin-bottom:22px;
+  }
+  .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .footer-col ul li a {
+    color:rgba(245,240,232,.5); text-decoration:none; font-size:.92rem;
+    transition:color .2s;
+  }
+  .footer-col ul li a:hover { color:var(--gold); }
+  .footer-bottom {
+    border-top:1px solid rgba(245,240,232,.06);
+    padding-top:28px;
+    display:flex; align-items:center; justify-content:space-between;
+    font-size:.82rem; color:rgba(245,240,232,.3);
+  }
+  .footer-bottom strong { color:var(--gold); font-weight:600; }
+
+  /* ─── SCROLL ANIMATION ─── */
+  .reveal {
+    opacity:0; transform:translateY(30px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-delay-1 { transition-delay:.1s; }
+  .reveal-delay-2 { transition-delay:.2s; }
+  .reveal-delay-3 { transition-delay:.3s; }
+  .reveal-delay-4 { transition-delay:.4s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width:900px){
+    nav { padding:16px 24px; }
+    .nav-links { display:none; }
+    section { padding:80px 24px; }
+    .hero-content { padding:0 24px; }
+    .hero-stats { left:24px; right:24px; gap:28px; bottom:36px; flex-wrap:wrap; }
+    .hero-img { width:100%; clip-path:none; opacity:.15; }
+    .about-grid, .reach-inner, .players-intro { grid-template-columns:1fr; gap:40px; }
+    .services-grid { grid-template-columns:1fr; }
+    .players-grid { grid-template-columns:repeat(2,1fr); }
+    .process-steps { grid-template-columns:1fr 1fr; gap:40px; }
+    .process-steps::before { display:none; }
+    .testi-grid { grid-template-columns:1fr; }
+    .footer-top { grid-template-columns:1fr 1fr; gap:40px; }
+    .cta-form { flex-direction:column; }
+    .cta-input { border-right:1px solid rgba(201,168,76,.25); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">HOLY<span>LAND</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#players">Players</a></li>
+    <li><a href="#reach">Global Reach</a></li>
+    <li><a href="#cta" class="nav-cta">Join Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-img"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Est. — Basketball Agency</div>
+    <h1 class="hero-title">HOLY<span class="gold">LAND</span><br>INTL</h1>
+    <p class="hero-sub">Where Champions Are Built</p>
+    <p class="hero-desc">A global basketball agency connecting elite players, coaches, and teams across international leagues. We turn raw talent into world-class careers.</p>
+    <div class="hero-btns">
+      <a href="#players" class="btn-primary">Our Roster</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">50+</span>
+      <span class="stat-label">Active Players</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">20+</span>
+      <span class="stat-label">Countries</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">15+</span>
+      <span class="stat-label">Leagues</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Commitment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <div class="about-corner"></div>
+      <img class="about-img"
+        src="https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?w=700&auto=format&fit=crop"
+        alt="Basketball player" />
+      <div class="about-img-overlay">
+        <strong>10+</strong>
+        <span>Years of Excellence</span>
+      </div>
+    </div>
+    <div class="about-text reveal reveal-delay-2">
+      <p class="section-tag">Our Story</p>
+      <h2 class="section-title">MORE THAN<br>AN <span class="accent">AGENCY</span></h2>
+      <div class="section-line"></div>
+      <p>HOLYLAND International is a premier basketball agency dedicated to empowering athletes and coaches across the globe. We operate at the intersection of talent and opportunity — bridging the gap between elite players and the world's top leagues.</p>
+      <p>Our approach is personal, strategic, and relentless. We don't just negotiate contracts — we build careers, forge legacies, and champion the ambitions of every client we represent.</p>
+      <div class="about-values">
+        <div class="val-item">
+          <div class="val-num">50+</div>
+          <div class="val-text">Athletes Represented</div>
+        </div>
+        <div class="val-item">
+          <div class="val-num">20+</div>
+          <div class="val-text">Countries Reached</div>
+        </div>
+        <div class="val-item">
+          <div class="val-num">100+</div>
+          <div class="val-text">Contracts Placed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-tag reveal">What We Offer</p>
+  <h2 class="section-title reveal">OUR <span class="accent">SERVICES</span></h2>
+  <div class="section-line reveal"></div>
+
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <span class="svc-num">01</span>
+      <span class="svc-icon">🏀</span>
+      <h3 class="svc-title">Player Representation</h3>
+      <p class="svc-desc">Full-service contract negotiation for professional players across domestic and international basketball leagues. We advocate fiercely for the best terms possible.</p>
+    </div>
+    <div class="svc-card reveal reveal-delay-1">
+      <span class="svc-num">02</span>
+      <span class="svc-icon">🎯</span>
+      <h3 class="svc-title">Scouting & Placement</h3>
+      <p class="svc-desc">We identify and connect emerging talent with clubs worldwide. Our network spans every major league — from the Philippines to Europe and beyond.</p>
+    </div>
+    <div class="svc-card reveal reveal-delay-2">
+      <span class="svc-num">03</span>
+      <span class="svc-icon">📋</span>
+      <h3 class="svc-title">Contract Negotiation</h3>
+      <p class="svc-desc">Expert legal and contractual support to ensure your agreement is airtight, fair, and maximizes your earning potential at every stage of your career.</p>
+    </div>
+    <div class="svc-card reveal">
+      <span class="svc-num">04</span>
+      <span class="svc-icon">📈</span>
+      <h3 class="svc-title">Career Management</h3>
+      <p class="svc-desc">Long-term career planning from junior development through professional peak. We map your journey and optimize every move on and off the court.</p>
+    </div>
+    <div class="svc-card reveal reveal-delay-1">
+      <span class="svc-num">05</span>
+      <span class="svc-icon">🌍</span>
+      <h3 class="svc-title">International Transfers</h3>
+      <p class="svc-desc">Seamless relocation support — from visa handling to club transitions. We make the move to a new country as smooth as a no-look pass.</p>
+    </div>
+    <div class="svc-card reveal reveal-delay-2">
+      <span class="svc-num">06</span>
+      <span class="svc-icon">💼</span>
+      <h3 class="svc-title">Brand & Marketing</h3>
+      <p class="svc-desc">Build your personal brand. We connect players with endorsements, social media strategy, and opportunities that extend your influence far beyond the court.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYERS -->
+<section id="players">
+  <div class="players-intro">
+    <div class="reveal">
+      <p class="section-tag">Our Roster</p>
+      <h2 class="section-title">ELITE <span class="accent">PLAYERS</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <p>Our roster is composed of dedicated professionals competing in top leagues around the world. From rising stars to seasoned veterans, every athlete we represent carries the HOLYLAND standard of excellence.</p>
+    </div>
+  </div>
+
+  <div class="players-grid">
+    <div class="player-card reveal">
+      <img class="player-img"
+        src="https://images.unsplash.com/photo-1608245449230-4ac19066d2d0?w=500&auto=format&fit=crop"
+        alt="Player 1" />
+      <div class="player-overlay">
+        <div class="player-name">Marcus Wade</div>
+        <div class="player-pos">Point Guard</div>
+        <div class="player-league">PBA — Philippines</div>
+      </div>
+    </div>
+    <div class="player-card reveal reveal-delay-1">
+      <img class="player-img"
+        src="https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?w=500&auto=format&fit=crop"
+        alt="Player 2" />
+      <div class="player-overlay">
+        <div class="player-name">Isaiah Torres</div>
+        <div class="player-pos">Small Forward</div>
+        <div class="player-league">EuroCup — Spain</div>
+      </div>
+    </div>
+    <div class="player-card reveal reveal-delay-2">
+      <img class="player-img"
+        src="https://images.unsplash.com/photo-1599058917765-a780eda07a3e?w=500&auto=format&fit=crop"
+        alt="Player 3" />
+      <div class="player-overlay">
+        <div class="player-name">Deon Brooks</div>
+        <div class="player-pos">Power Forward</div>
+        <div class="player-league">NBL — Australia</div>
+      </div>
+    </div>
+    <div class="player-card reveal reveal-delay-3">
+      <img class="player-img"
+        src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=500&auto=format&fit=crop"
+        alt="Player 4" />
+      <div class="player-overlay">
+        <div class="player-name">Kevin Santos</div>
+        <div class="player-pos">Center</div>
+        <div class="player-league">Liga ACB — Spain</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div style="text-align:center; margin-bottom:10px;">
+    <p class="section-tag reveal">How We Work</p>
+    <h2 class="section-title reveal">THE <span class="accent">PROCESS</span></h2>
+    <div class="section-line reveal" style="margin:0 auto 0;"></div>
+  </div>
+
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-circle">01</div>
+      <h3 class="step-title">Discovery</h3>
+      <p class="step-desc">We meet the athlete, evaluate their game, career goals, and personal ambitions in depth.</p>
+    </div>
+    <div class="step reveal reveal-delay-1">
+      <div class="step-circle">02</div>
+      <h3 class="step-title">Strategy</h3>
+      <p class="step-desc">We craft a personalized career roadmap targeting the best markets and opportunities worldwide.</p>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step-circle">03</div>
+      <h3 class="step-title">Placement</h3>
+      <p class="step-desc">We leverage our global network to connect players with clubs actively seeking their profile.</p>
+    </div>
+    <div class="step reveal reveal-delay-3">
+      <div class="step-circle">04</div>
+      <h3 class="step-title">Negotiation</h3>
+      <p class="step-desc">We negotiate hard to secure the best contract terms, ensuring your value is recognized.</p>
+    </div>
+    <div class="step reveal reveal-delay-4">
+      <div class="step-circle">05</div>
+      <h3 class="step-title">Support</h3>
+      <p class="step-desc">Ongoing career management, relocation support, and representation throughout your contract.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL REACH -->
+<section id="reach">
+  <div class="reach-inner">
+    <div class="reveal">
+      <p class="section-tag">International Network</p>
+      <h2 class="section-title">GLOBAL <span class="accent">REACH</span></h2>
+      <div class="section-line"></div>
+      <p style="color:rgba(245,240,232,.65); line-height:1.9; margin-bottom:30px;">HOLYLAND International places athletes in the most competitive leagues across every continent. Our network is built on years of trust, relationships, and results.</p>
+
+      <div class="reach-list">
+        <div class="reach-item reveal">
+          <span class="reach-flag">🇵🇭</span>
+          <div>
+            <div class="reach-country">Philippines</div>
+            <div class="reach-league">PBA · MPBL · NBL Philippines</div>
+          </div>
+        </div>
+        <div class="reach-item reveal reveal-delay-1">
+          <span class="reach-flag">🇪🇸</span>
+          <div>
+            <div class="reach-country">Europe</div>
+            <div class="reach-league">EuroLeague · EuroCup · Liga ACB</div>
+          </div>
+        </div>
+        <div class="reach-item reveal reveal-delay-2">
+          <span class="reach-flag">🇦🇺</span>
+          <div>
+            <div class="reach-country">Australia</div>
+            <div class="reach-league">NBL Australia</div>
+          </div>
+        </div>
+        <div class="reach-item reveal reveal-delay-3">
+          <span class="reach-flag">🌏</span>
+          <div>
+            <div class="reach-country">Asia / Middle East</div>
+            <div class="reach-league">CBA · KBL · Saudi Basketball League</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reach-img reveal reveal-delay-2">
+      <div class="reach-badge">WORLDWIDE<br>NETWORK</div>
+      <img class="reach-photo"
+        src="https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=800&auto=format&fit=crop"
+        alt="Basketball arena" />
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <p class="section-tag reveal">Client Voices</p>
+  <h2 class="section-title reveal">WHAT THEY <span class="accent">SAY</span></h2>
+  <div class="section-line reveal"></div>
+
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="quote-mark">"</div>
+      <p class="testi-text">HOLYLAND didn't just find me a contract — they found me a home. The support throughout the whole process was exceptional. They truly care about the player as a person, not just an asset.</p>
+      <div class="testi-author">
+        <img class="testi-avatar"
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop"
+          alt="Player" />
+        <div>
+          <div class="testi-name">James R.</div>
+          <div class="testi-role">SG — PBA, Philippines</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="quote-mark">"</div>
+      <p class="testi-text">I was skeptical about going overseas, but HOLYLAND made every step effortless. From visa to apartment to contract — they handled it all. My career took off the moment I signed with them.</p>
+      <div class="testi-author">
+        <img class="testi-avatar"
+          src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop"
+          alt="Player" />
+        <div>
+          <div class="testi-name">Andre L.</div>
+          <div class="testi-role">PF — EuroCup, Spain</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="quote-mark">"</div>
+      <p class="testi-text">The professionalism and hustle from HOLYLAND is unmatched. They negotiated a deal I couldn't have gotten on my own, and they've stayed by my side every season since.</p>
+      <div class="testi-author">
+        <img class="testi-avatar"
+          src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop"
+          alt="Player" />
+        <div>
+          <div class="testi-name">Michael T.</div>
+          <div class="testi-role">C — NBL, Australia</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-lines"></div>
+  <div class="cta-content reveal">
+    <p class="section-tag" style="margin-bottom:16px;">Start Your Journey</p>
+    <h2 class="cta-title">READY TO <span>LEVEL UP</span><br>YOUR CAREER?</h2>
+    <p class="cta-sub">Whether you're a player seeking representation or a club looking for talent — HOLYLAND International is your next move.</p>
+    <div class="cta-form">
+      <input type="email" class="cta-input" placeholder="Enter your email address" />
+      <button class="cta-btn">Get In Touch</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#hero" class="footer-logo">HOLY<span>LAND</span></a>
+      <p class="footer-about">HOLYLAND International is a premier basketball agency representing players and coaches in top leagues around the world. Where champions are built.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link">f</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">tw</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#players">Our Roster</a></li>
+        <li><a href="#reach">Global Reach</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Player Representation</a></li>
+        <li><a href="#">Contract Negotiation</a></li>
+        <li><a href="#">Scouting & Placement</a></li>
+        <li><a href="#">Brand & Marketing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">info@holyland-intl.com</a></li>
+        <li><a href="#">Facebook Page</a></li>
+        <li><a href="#">Submit Your Profile</a></li>
+        <li><a href="#">Partner With Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 <strong>HOLYLAND International</strong> Basketball Agency. All rights reserved.</span>
+    <span>Built with purpose. Driven by excellence.</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav background on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 60) {
+      nav.style.background = 'rgba(10,10,10,0.97)';
+    } else {
+      nav.style.background = '';
+    }
+  });
+</script>
+</body>
+</html>
